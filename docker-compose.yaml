@@ -1,0 +1,25 @@
+services:
+  db:
+    image: postgres:15
+    container_name: bookprisma
+    restart: always
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: pass
+      POSTGRES_DB: book_db_new
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+  
+  adminer:
+    image: adminer
+    container_name: adminer1
+    restart: always
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db
+
+volumes:
+  pg_data: 
